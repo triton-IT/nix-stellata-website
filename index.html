@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nix Stellata — Éditeur d’image natif : dessin, retouche, couleur</title>
+    <meta
+      name="description"
+      content="Nix Stellata est un éditeur d’image natif pour dessiner, peindre, retoucher et exporter : calques, masques, profils ICC, pixel art et formats de production. Windows et macOS arm64, local d’abord."
+    />
+    <meta name="theme-color" content="#090b0f" />
+    <meta property="og:title" content="Nix Stellata — La couleur, la lumière, le pixel, le geste" />
+    <meta
+      property="og:description"
+      content="Un éditeur d’image natif pour dessiner, retoucher, composer et exporter — mesuré, réversible, sans compte."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/nix-stellata.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "DesignApplication",
+        "name": "Nix Stellata",
+        "operatingSystem": "Windows 10/11 x64, macOS arm64",
+        "description": "Éditeur d’image natif : dessin, peinture, calques, retouche, couleur, pixel art et export de production.",
+        "author": {
+          "@type": "Organization",
+          "name": "Ars Aeterna"
+        },
+        "softwareVersion": "0.1.0"
+      }
+    </script>
+  </head>
+  <body id="haut">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="#haut" aria-label="Nix Stellata — accueil">
+          <img class="brand__mark" src="assets/nix-stellata.png" alt="" aria-hidden="true" decoding="async" />
+          <span class="brand__text">
+            <span class="brand__wordmark">NIX·STELLATA</span>
+            <span class="brand__descriptor">Éditeur d’image natif</span>
+          </span>
+        </a>
+
+        <nav class="nav" id="navigation" aria-label="Navigation principale">
+          <a class="nav__link" href="#outil"><span>01</span>L’outil</a>
+          <a class="nav__link" href="#ateliers"><span>02</span>Les ateliers</a>
+          <a class="nav__link" href="#capacites"><span>03</span>Capacités</a>
+          <a class="nav__link" href="#perimetre"><span>04</span>Périmètre</a>
+          <a class="nav__link" href="#assistance"><span>05</span>Assistance</a>
+          <a class="nav__link" href="#essayer"><span>06</span>Essayer</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="button header__contact" href="#contact">Nous écrire <span class="button__arrow">→</span></a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navigation"
+            aria-label="Ouvrir le menu"
+          >
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="hero">
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow" data-reveal>Nix Stellata — éditeur d’image natif</p>
+
+            <h1 class="hero__title hero__title--poem" data-reveal style="--delay: 60ms">
+              <span>La couleur,</span>
+              <span>la lumière,</span>
+              <span>le pixel,</span>
+              <span>le geste<span class="dot">.</span></span>
+            </h1>
+
+            <p class="hero__lede" data-reveal style="--delay: 120ms">
+              Un éditeur d’image natif pour dessiner, peindre, retoucher et composer au pixel près.
+              <strong>Local d’abord, réversible et mesuré</strong> : ce que vous voyez est ce que
+              vous exportez.
+            </p>
+
+            <div class="hero__actions" data-reveal style="--delay: 180ms">
+              <a class="button button--gold" href="#outil">
+                Découvrir l’outil <span class="button__arrow">→</span>
+              </a>
+              <a class="button button--quiet" href="#essayer">Demander à l’essayer</a>
+            </div>
+
+            <div class="hero__meta" data-reveal style="--delay: 240ms">
+              <span>Windows 10/11 · macOS arm64</span>
+              <span>Documents locaux .ma</span>
+              <span>Sans compte</span>
+            </div>
+          </div>
+
+          <figure class="studio studio--nix" data-reveal style="--delay: 140ms">
+            <div class="studio__chrome" aria-hidden="true">
+              <span class="studio__wordmark">NIX·STELLATA</span>
+              <span class="studio__doc">Aurore.ma <i></i></span>
+              <span class="studio__chrome-spacer"></span>
+              <span class="studio__chrome-tab">Étude.ma</span>
+              <span class="studio__chrome-plus">+</span>
+            </div>
+
+            <div class="studio__spaces" aria-hidden="true">
+              <span>Préparation</span>
+              <span class="is-active">Dessin</span>
+              <span>Retouche</span>
+              <span>Calques</span>
+              <span>Couleur</span>
+              <span>Export</span>
+            </div>
+
+            <div class="studio__body">
+              <div class="studio__rail" aria-hidden="true">
+                <span class="studio__tool studio__tool--brush"></span>
+                <span class="studio__tool studio__tool--select"></span>
+                <span class="studio__tool studio__tool--node"></span>
+                <span class="studio__tool studio__tool--pen"></span>
+                <span class="studio__tool studio__tool--text">T</span>
+                <span class="studio__tool studio__tool--shape"></span>
+                <span class="studio__tool studio__tool--hand"></span>
+              </div>
+
+              <div class="studio__canvas" aria-hidden="true">
+                <svg viewBox="0 0 520 470" preserveAspectRatio="xMidYMid meet">
+                  <text class="nix-label nix-label--gold" x="36" y="26">AURORE.MA — 28 × 20 PX</text>
+                  <text class="nix-label" x="484" y="26" text-anchor="end">800 %</text>
+
+                  <rect class="px-cloud" x="228" y="60" width="32" height="16"/>
+                  <rect class="px-cloud" x="84" y="76" width="80" height="16"/>
+                  <rect class="px-cloud" x="212" y="76" width="64" height="16"/>
+                  <rect class="px-cloud" x="100" y="92" width="48" height="16"/>
+                  <rect class="px-cloud" x="420" y="92" width="48" height="16"/>
+                  <rect class="px-cloud" x="436" y="108" width="32" height="16"/>
+                  <rect class="px-water" x="36" y="268" width="288" height="16"/>
+                  <rect class="px-water" x="420" y="268" width="64" height="16"/>
+                  <rect class="px-water" x="68" y="300" width="272" height="16"/>
+                  <rect class="px-water" x="388" y="300" width="96" height="16"/>
+                  <rect class="px-water" x="132" y="332" width="224" height="16"/>
+                  <rect class="px-water" x="372" y="332" width="112" height="16"/>
+                  <rect class="px-water2" x="36" y="252" width="448" height="16"/>
+                  <rect class="px-water2" x="36" y="284" width="304" height="16"/>
+                  <rect class="px-water2" x="404" y="284" width="80" height="16"/>
+                  <rect class="px-water2" x="100" y="316" width="256" height="16"/>
+                  <rect class="px-water2" x="388" y="316" width="96" height="16"/>
+                  <rect class="px-water2" x="148" y="348" width="208" height="16"/>
+                  <rect class="px-water2" x="372" y="348" width="112" height="16"/>
+                  <rect class="px-sun3" x="356" y="76" width="16" height="16"/>
+                  <rect class="px-sun3" x="324" y="92" width="32" height="16"/>
+                  <rect class="px-sun3" x="372" y="92" width="32" height="16"/>
+                  <rect class="px-sun3" x="324" y="108" width="16" height="16"/>
+                  <rect class="px-sun3" x="388" y="108" width="16" height="16"/>
+                  <rect class="px-sun3" x="308" y="124" width="16" height="16"/>
+                  <rect class="px-sun3" x="404" y="124" width="16" height="16"/>
+                  <rect class="px-sun3" x="324" y="140" width="16" height="16"/>
+                  <rect class="px-sun3" x="388" y="140" width="16" height="16"/>
+                  <rect class="px-sun3" x="324" y="156" width="32" height="16"/>
+                  <rect class="px-sun3" x="372" y="156" width="32" height="16"/>
+                  <rect class="px-sun3" x="356" y="172" width="16" height="16"/>
+                  <rect class="px-sun2" x="356" y="92" width="16" height="16"/>
+                  <rect class="px-sun2" x="340" y="108" width="16" height="16"/>
+                  <rect class="px-sun2" x="372" y="108" width="16" height="16"/>
+                  <rect class="px-sun2" x="324" y="124" width="16" height="16"/>
+                  <rect class="px-sun2" x="388" y="124" width="16" height="16"/>
+                  <rect class="px-sun2" x="340" y="140" width="16" height="16"/>
+                  <rect class="px-sun2" x="372" y="140" width="16" height="16"/>
+                  <rect class="px-sun2" x="356" y="156" width="16" height="16"/>
+                  <rect class="px-sun1" x="356" y="108" width="16" height="16"/>
+                  <rect class="px-sun1" x="340" y="124" width="48" height="16"/>
+                  <rect class="px-sun1" x="356" y="140" width="16" height="16"/>
+                  <rect class="px-ridge-far" x="148" y="124" width="16" height="16"/>
+                  <rect class="px-ridge-far" x="132" y="140" width="64" height="16"/>
+                  <rect class="px-ridge-far" x="116" y="156" width="80" height="16"/>
+                  <rect class="px-ridge-far" x="84" y="172" width="128" height="16"/>
+                  <rect class="px-ridge-far" x="308" y="172" width="32" height="16"/>
+                  <rect class="px-ridge-far" x="68" y="188" width="144" height="16"/>
+                  <rect class="px-ridge-far" x="292" y="188" width="64" height="16"/>
+                  <rect class="px-ridge-far" x="36" y="204" width="48" height="16"/>
+                  <rect class="px-ridge-far" x="116" y="204" width="128" height="16"/>
+                  <rect class="px-ridge-far" x="276" y="204" width="96" height="16"/>
+                  <rect class="px-ridge-far" x="36" y="220" width="32" height="16"/>
+                  <rect class="px-ridge-far" x="132" y="220" width="96" height="16"/>
+                  <rect class="px-ridge-far" x="260" y="220" width="96" height="16"/>
+                  <rect class="px-ridge-near" x="84" y="204" width="32" height="16"/>
+                  <rect class="px-ridge-near" x="388" y="204" width="32" height="16"/>
+                  <rect class="px-ridge-near" x="68" y="220" width="64" height="16"/>
+                  <rect class="px-ridge-near" x="228" y="220" width="32" height="16"/>
+                  <rect class="px-ridge-near" x="356" y="220" width="96" height="16"/>
+                  <rect class="px-ridge-near" x="36" y="236" width="448" height="16"/>
+                  <rect class="px-reflet" x="324" y="268" width="96" height="16"/>
+                  <rect class="px-reflet" x="340" y="284" width="64" height="16"/>
+                  <rect class="px-reflet" x="340" y="300" width="48" height="16"/>
+                  <rect class="px-reflet" x="356" y="316" width="32" height="16"/>
+                  <rect class="px-reflet" x="356" y="332" width="16" height="16"/>
+                  <rect class="px-reflet" x="356" y="348" width="16" height="16"/>
+                  <rect class="px-fore" x="36" y="300" width="32" height="16"/>
+                  <rect class="px-fore" x="36" y="316" width="64" height="16"/>
+                  <rect class="px-fore" x="36" y="332" width="96" height="16"/>
+                  <rect class="px-fore" x="36" y="348" width="112" height="16"/>
+
+                  <path class="nix-grid" d="M52 44V364 M68 44V364 M84 44V364 M100 44V364 M116 44V364 M132 44V364 M148 44V364 M164 44V364 M180 44V364 M196 44V364 M212 44V364 M228 44V364 M244 44V364 M260 44V364 M276 44V364 M292 44V364 M308 44V364 M324 44V364 M340 44V364 M356 44V364 M372 44V364 M388 44V364 M404 44V364 M420 44V364 M436 44V364 M452 44V364 M468 44V364 M36 60H484 M36 76H484 M36 92H484 M36 108H484 M36 124H484 M36 140H484 M36 156H484 M36 172H484 M36 188H484 M36 204H484 M36 220H484 M36 236H484 M36 252H484 M36 268H484 M36 284H484 M36 300H484 M36 316H484 M36 332H484 M36 348H484" />
+                  <rect class="nix-board" x="36" y="44" width="448" height="320" />
+
+                  <rect class="nix-select" x="308" y="76" width="112" height="112" />
+                  <rect class="nix-handle" x="305" y="73" width="6" height="6" />
+                  <rect class="nix-handle" x="417" y="73" width="6" height="6" />
+                  <rect class="nix-handle" x="305" y="185" width="6" height="6" />
+                  <rect class="nix-handle" x="417" y="185" width="6" height="6" />
+
+                  <circle class="nix-cursor" cx="188" cy="292" r="22" />
+                  <path class="nix-cursor-cross" d="M188 258v10 M188 316v10 M156 292h8 M212 292h8" />
+
+                  <text class="nix-label nix-label--gold" x="36" y="388">SÉLECTION 112 × 112</text>
+                  <text class="nix-label" x="484" y="388" text-anchor="end">RENDU NATIF · SDR</text>
+                </svg>
+              </div>
+
+              <div class="studio__side" aria-hidden="true">
+                <div class="studio__type studio__type--profile">
+                  <span>P3</span>
+                  <small>PROFIL / RVB</small>
+                </div>
+                <div class="studio__inks">
+                  <i style="--c: #88a3b3"></i>
+                  <i style="--c: #8bad94"></i>
+                  <i style="--c: #c8a978"></i>
+                  <i style="--c: #aa9dc0"></i>
+                  <i style="--c: #d7b06a"></i>
+                  <i style="--c: #e5e7eb"></i>
+                </div>
+                <div class="studio__structure">
+                  <div class="studio__structure-head">Calques</div>
+                  <div class="studio__node is-active"><i></i>Lumière<span>fx</span></div>
+                  <div class="studio__node"><i></i>Aurore<span>pixels</span></div>
+                  <div class="studio__node"><i></i>Silhouette<span>masque</span></div>
+                  <div class="studio__node"><i></i>Encre<span>texte</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio__foot" aria-hidden="true">
+              <span>NIX STELLATA / AURORE.MA</span>
+              <span>ATELIER DESSIN</span>
+              <span>P3 · 16 BITS · SDR</span>
+            </div>
+            <figcaption class="studio__caption">
+              Schéma de l’atelier Dessin : toile pixel, sélection, calques et profil — pas une capture d’écran.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="outil">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div class="section-head__aside">
+              <span class="section-head__index">01 / L’OUTIL</span>
+            </div>
+            <div>
+              <h2 class="section-head__title">L’image d’abord. Le reste suit.</h2>
+              <div class="section-head__body">
+                <p>
+                  Nix Stellata est un éditeur d’image natif : dessin, peinture, calques, retouche,
+                  couleur et export de production. Le pixel reste éditable, du premier geste au
+                  fichier livré.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="manifesto" data-reveal>
+            <p class="manifesto__statement">
+              Un pixel ne pardonne pas <em>l’approximation.</em>
+            </p>
+            <div class="manifesto__body">
+              <p>
+                Le cœur natif possède le métier : brosse, remplissage, dégradé, composition et
+                retouche déterministe s’exécutent sur le renderer natif — D3D11 ou Vulkan sur
+                Windows, Metal sur macOS. L’assistance observe, propose, et n’applique jamais seule.
+              </p>
+              <p>
+                Chaque opération passe par un historique vivant et annulable. Le fichier
+                <code>.ma</code> conserve pixels, calques, masques, corrections, effets, texte et
+                sources incorporées : rouvrir un document ne fige rien en silence.
+              </p>
+              <p>
+                Un document s’ouvre, s’édite, s’enregistre et s’exporte
+                <strong>sans réseau et sans compte</strong>. Les images et les ressources restent des
+                fichiers locaux, versionnés, que vous possédez.
+              </p>
+              <span class="manifesto__signature">Nix Stellata — un produit Ars Aeterna</span>
+            </div>
+          </div>
+
+          <dl class="facts" data-reveal>
+            <div class="fact">
+              <dt>Plateformes</dt>
+              <dd>Windows 10/11 x64<br />macOS arm64 · Apple Silicon</dd>
+            </div>
+            <div class="fact">
+              <dt>Documents</dt>
+              <dd>Fichiers locaux <code>.ma</code> v33<br />Budget raster partagé 512 Mio</dd>
+            </div>
+            <div class="fact">
+              <dt>Échanges</dt>
+              <dd>PNG, JPEG, WebP, TIFF, PSD, EXR<br />PDF/X-4, PDF/X-1a, séparations</dd>
+            </div>
+            <div class="fact">
+              <dt>Réseau</dt>
+              <dd>Aucun requis pour créer<br />Retouche IA locale ou consentie</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="ateliers">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div class="section-head__aside">
+              <span class="section-head__index">02 / LES ATELIERS</span>
+            </div>
+            <div>
+              <h2 class="section-head__title">Six ateliers. Un seul document.</h2>
+              <div class="section-head__body">
+                <p>
+                  L’interface se lit comme une chaîne d’édition : Préparation → Dessin → Retouche →
+                  Calques → Export, avec l’automatisation locale en prolongement. Chaque atelier
+                  n’expose que les outils utiles au moment où vous y êtes ; le document, l’historique
+                  et les pixels restent les mêmes d’un bout à l’autre.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="spaces" data-reveal>
+            <article class="space">
+              <div class="space__top">
+                <span class="space__index">01</span>
+                <span class="space__name">Préparation</span>
+              </div>
+              <h3 class="space__title">Le document avant le premier pixel.</h3>
+              <p class="space__body">
+                Presets et modèles personnels, dimensions de 64 à 16 384 px, DPI et unités
+                physiques, profils RGB, profondeur 8/16/32 bits, rotation et miroir du canevas,
+                taille d’image non cumulative, grille, repères, références d’aide incorporées et
+                espaces de travail nommés.
+              </p>
+              <div class="cap__tags">
+                <span class="tag">Dimensions</span>
+                <span class="tag">Guides</span>
+                <span class="tag">Références</span>
+              </div>
+            </article>
+
+            <article class="space">
+              <div class="space__top">
+                <span class="space__index">02</span>
+                <span class="space__name">Dessin</span>
+              </div>
+              <h3 class="space__title">Peindre, composer, corriger.</h3>
+              <p class="space__body">
+                Brosses et presets jusqu’à 2 048 px, pression du stylet, lissage, symétrie jusqu’à
+                32 secteurs, guides de construction, formes, texte éditable, chemins, sélections
+                fines, masque rapide, pot de peinture à référence d’aplat, dégradés multistops,
+                motifs et pixel-perfect.
+              </p>
+              <div class="cap__tags">
+                <span class="tag">Brosses</span>
+                <span class="tag">Sélections</span>
+                <span class="tag">Symétrie</span>
+              </div>
+            </article>
+
+            <article class="space">
+              <div class="space__top">
+                <span class="space__index">03</span>
+                <span class="space__name">Retouche</span>
+              </div>
+              <h3 class="space__title">Agir localement, sans détruire.</h3>
+              <p class="space__body">
+                Tampon clone et réparation à source figée, calque Retouche séparé,
+                dodge/burn/saturation par plage tonale, flou, netteté et smudge locaux, affinage de
+                masque, décontamination des bords, séparation de fréquences et retouche assistée
+                locale ou consentie.
+              </p>
+              <div class="cap__tags">
+                <span class="tag">Clone</span>
+                <span class="tag">Fréquences</span>
+                <span class="tag">Sur consentement</span>
+              </div>
+            </article>
+
+            <article class="space">
+              <div class="space__top">
+                <span class="space__index">04</span>
+                <span class="space__name">Calques &amp; couleur</span>
+              </div>
+              <h3 class="space__title">La pile reste éditable.</h3>
+              <p class="space__body">
+                Calques et groupes traversants ou isolés, masques liés ou non, labels, recherche,
+                effets de calque, corrections et remplissages rééditables, sources raster
+                incorporées, texte vivant, profils ICC, palettes document et utilisateur,
+                assignation ou conversion explicite.
+              </p>
+              <div class="cap__tags">
+                <span class="tag">Masques</span>
+                <span class="tag">Effets</span>
+                <span class="tag">ICC</span>
+              </div>
+            </article>
+
+            <article class="space">
+              <div class="space__top">
+                <span class="space__index">05</span>
+                <span class="space__name">Export</span>
+              </div>
+              <h3 class="space__title">Partir sans perte silencieuse.</h3>
+              <p class="space__body">
+                PNG 8/16 bits ou indexé, JPEG, WebP, TIFF et PSD en calques, EXR 32F, PDF/X-4 et
+                PDF/X-1a, séparations CMYK, planches de sprites, périmètres document, composite,
+                sélection, calque, groupe ou zone, préflight bloquant et publication atomique.
+              </p>
+              <div class="cap__tags">
+                <span class="tag">Préflight</span>
+                <span class="tag">PDF/X-4</span>
+                <span class="tag">Planches</span>
+              </div>
+            </article>
+
+            <article class="space">
+              <div class="space__top">
+                <span class="space__index">06</span>
+                <span class="space__name">Automatisation</span>
+              </div>
+              <h3 class="space__title">Répéter sans écrire de code.</h3>
+              <p class="space__body">
+                Recettes JSON versionnées, rejeu de commandes métier, lots avec variantes nommées,
+                CLI locale sans réseau, import/export de réglages <code>nix.settings</code>,
+                bibliothèques d’assets par dossier avec empreintes SHA-256, échange SVG strict avec
+                FormaPura.
+              </p>
+              <div class="cap__tags">
+                <span class="tag">Recettes</span>
+                <span class="tag">CLI locale</span>
+                <span class="tag">Bibliothèques</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="capacites">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div class="section-head__aside">
+              <span class="section-head__index">03 / CAPACITÉS</span>
+            </div>
+            <div>
+              <h2 class="section-head__title">Du premier geste au fichier livré.</h2>
+              <div class="section-head__body">
+                <p>
+                  Ce que Nix sait faire aujourd’hui, sans astérisque caché. Les limites de chaque
+                  fonction sont publiées avec le logiciel et rappelées plus bas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-grid" data-reveal>
+            <article class="cap">
+              <span class="cap__index">01</span>
+              <div>
+                <h3 class="cap__title">Dessin &amp; peinture</h3>
+                <p class="cap__body">
+                  Brosses de 1 à 2 048 px, presets et pression du stylet, lissage et courbes,
+                  pixel-perfect avec Bloc pixel, formes Ligne, Rectangle et Ellipse, symétrie axe,
+                  quadrant, radiale ou diédrale jusqu’à 32 secteurs, guides de construction (droite,
+                  parallèle, angle, ellipse, spline, perspective 1/2/3 points, isométrie, courbe).
+                  Chaque geste continu forme une seule entrée d’historique.
+                </p>
+                <div class="cap__tags">
+                  <span class="tag">Brosses</span>
+                  <span class="tag">Stylet</span>
+                  <span class="tag">Symétrie</span>
+                  <span class="tag">Guides</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap">
+              <span class="cap__index">02</span>
+              <div>
+                <h3 class="cap__title">Sélections &amp; masques</h3>
+                <p class="cap__body">
+                  Rectangle, ellipse, lasso, polygone et polygone magnétique (accroche 8 px),
+                  baguette et couleurs similaires à seuils indépendants, modes Nouvelle, Ajouter,
+                  Soustraire, Intersection, masque rapide <kbd>Q</kbd>, ajustements Étendre, Réduire,
+                  Adoucir, Lisser, Contour et affinage jusqu’à 256 px, jusqu’à 64 sélections nommées
+                  conservées dans le <code>.ma</code>.
+                </p>
+                <div class="cap__tags">
+                  <span class="tag">Lasso</span>
+                  <span class="tag">Masque rapide</span>
+                  <span class="tag">64 sélections</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap">
+              <span class="cap__index">03</span>
+              <div>
+                <h3 class="cap__title">Calques, masques &amp; effets</h3>
+                <p class="cap__body">
+                  Groupes Traversant ou Isolé, modes de fusion, opacité et écrêtage, labels nommés,
+                  recherche Unicode, masques 8 bits liés ou déliés, verrou alpha. Les fusions et
+                  aplatissements qui perdraient des pixels invisibles sont refusés avant mutation.
+                  Effets d’ombre, lueur, contour et incrustation rééditables, transformations
+                  d’ensembles de calques, alignement et répartition.
+                </p>
+                <div class="cap__tags">
+                  <span class="tag">Groupes</span>
+                  <span class="tag">Masques</span>
+                  <span class="tag">Effets de calque</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap">
+              <span class="cap__index">04</span>
+              <div>
+                <h3 class="cap__title">Couleur &amp; profils</h3>
+                <p class="cap__body">
+                  sRGB, Display P3, Adobe RGB et sRGB linéaire, profondeur 8, 16 ou 32 bits
+                  flottants, valeurs hors SDR conservées en 32F, pipette sur composite ou calque de
+                  référence, harmonies complémentaire, analogues et triade, palettes document et
+                  jusqu’à 64 palettes utilisateur, assignation ou conversion ICC avec comparaison
+                  avant/après, épreuve et sortie CMYK explicites.
+                </p>
+                <div class="cap__tags">
+                  <span class="tag">ICC</span>
+                  <span class="tag">32F</span>
+                  <span class="tag">Palettes</span>
+                  <span class="tag">Lab D50</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap">
+              <span class="cap__index">05</span>
+              <div>
+                <h3 class="cap__title">Retouche déterministe</h3>
+                <p class="cap__body">
+                  Tampon clone <kbd>C</kbd> et Réparation <kbd>K</kbd> à source figée, alignement et
+                  miroir, calque Retouche séparé par défaut, dodge, burn et saturation par plages
+                  tonales, flou, netteté et smudge locaux, décontamination des bords, séparation de
+                  fréquences en groupe éditable, et chaîne de corrections : exposition, niveaux,
+                  courbes, gamma, balance, vibrance, mixer, LUT <code>.cube</code>, filtres de
+                  finition.
+                </p>
+                <div class="cap__tags">
+                  <span class="tag">Clone &amp; réparation</span>
+                  <span class="tag">Fréquences</span>
+                  <span class="tag">LUT</span>
+                  <span class="tag">Filtres</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap">
+              <span class="cap__index">06</span>
+              <div>
+                <h3 class="cap__title">Formats &amp; préflight</h3>
+                <p class="cap__body">
+                  PNG 8/16 bits, indexé <code>PLTE</code>/<code>tRNS</code> et planches de sprites
+                  avec JSON, JPEG, WebP, TIFF 8/16/32 bits et PSD en calques, EXR 32F, PDF/X-4,
+                  PDF/X-1a et séparations CMYK. Préflight bloquant sur résolution, mégapixels, encre,
+                  transparence, profil et noms ; avertissements chiffrés ; publication atomique sans
+                  fichier partiel.
+                </p>
+                <div class="cap__tags">
+                  <span class="tag">PNG</span>
+                  <span class="tag">TIFF / PSD</span>
+                  <span class="tag">EXR</span>
+                  <span class="tag">PDF/X-4</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap">
+              <span class="cap__index">07</span>
+              <div>
+                <h3 class="cap__title">Documents &amp; continuité</h3>
+                <p class="cap__body">
+                  Format <code>.ma</code> v33, lecture des archives v3 à v33 et des JSON v1/v2 sans
+                  réécriture, jusqu’à 8 documents en onglets, canevas jusqu’à 16 384 px, budget
+                  raster partagé de 512 Mio et archive de 640 Mio, écriture atomique, autosave et
+                  restauration de session, historique vivant par document, jusqu’à 64 références
+                  d’aide, espaces de travail et modèles.
+                </p>
+                <div class="cap__tags">
+                  <span class="tag">.ma v33</span>
+                  <span class="tag">Autosave</span>
+                  <span class="tag">Onglets</span>
+                  <span class="tag">Historique</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap">
+              <span class="cap__index">08</span>
+              <div>
+                <h3 class="cap__title">Interface &amp; interopérabilité</h3>
+                <p class="cap__body">
+                  Interface française et anglaise, thèmes sombre et clair, palette de commandes
+                  <kbd>Ctrl/Cmd+K</kbd>, raccourcis personnalisables avec dispositions caractères ou
+                  QWERTY, zoom 5–3200 %, canevas seul, gestes tactiles et stylet, recettes JSON v1
+                  rejouables et CLI locale, import/export <code>nix.settings</code>, bibliothèques
+                  d’assets SHA-256 et échange SVG strict avec FormaPura.
+                </p>
+                <div class="cap__tags">
+                  <span class="tag">FR / EN</span>
+                  <span class="tag">Clavier</span>
+                  <span class="tag">Tablette &amp; stylet</span>
+                  <span class="tag">Recettes</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="perimetre">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div class="section-head__aside">
+              <span class="section-head__index">04 / PÉRIMÈTRE</span>
+            </div>
+            <div>
+              <h2 class="section-head__title">Ce que Nix ne prétend pas faire.</h2>
+              <div class="section-head__body">
+                <p>
+                  Un outil se définit aussi par ce qu’il refuse. Voici ce qui n’entre pas dans son
+                  périmètre aujourd’hui — sans formule vague ni promesse de date. Ce qui n’est pas
+                  encore qualifié est déclaré comme tel.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="limits" data-reveal>
+            <p class="limit">Illustration vectorielle généraliste et typographie avancée : les chemins Nix servent sélection, contour, masque et guide ; le vectoriel et la lettre appartiennent à Via Infinita et FormaPura.</p>
+            <p class="limit">Montage vidéo, animation, timeline, cels animés, 3D et UV/PBR : Nix reste un éditeur d’image fixe.</p>
+            <p class="limit">RAW appareil, assistants beauté, protocole peau et clonage perspective spécialisé.</p>
+            <p class="limit">Générer un fond et Étendre le canevas : les actions sont visibles mais désactivées, hors de la livraison 0.1.0 ; aucun modèle ne les simule.</p>
+            <p class="limit">Modèles embarqués ou retouche cloud par défaut : le pack local pèse 4 à 6 Go et s’installe à la demande ; le cloud reste désactivé sans fournisseur complet configuré.</p>
+            <p class="limit">Scripts exécutables, API d’extension et réseau dans les recettes : l’automatisation se limite à des recettes JSON versionnées, des lots et une CLI locale.</p>
+            <p class="limit">Stockage, synchronisation ou partage cloud des documents ; comptes, abonnements et télémétrie par défaut.</p>
+            <p class="limit">Exports PSD/TIFF en calques avec corrections, effets, texte ou sources rééditables : le préflight refuse avant écriture et exige une copie aplatie explicite, jamais une perte silencieuse.</p>
+            <p class="limit">Affichage HDR natif : les valeurs 32F sont conservées dans <code>.ma</code> et EXR, la présentation reste SDR.</p>
+            <p class="limit">Linux et iPad/Pencil comme plateformes publiées : macOS arm64 et Windows x64 sont les cibles distribuées ; Linux n’est pas distribué et l’iPad reste une cible outillée.</p>
+            <p class="limit">Livraison à un imprimeur externe : les contrôles structurels des sorties presse sont effectués ; la recette presse reste une étape séparée.</p>
+          </div>
+
+          <dl class="spec-table" data-reveal>
+            <div class="spec-row">
+              <dt>Windows</dt>
+              <dd><strong>Windows 10/11 x64.</strong> WebView2, rendu natif D3D11 ou Vulkan (DXBC et SPIR-V). Le build exige le Vulkan SDK 1.4.341.1 et Node.js 22.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>macOS</dt>
+              <dd><strong>macOS arm64, vérifié sur Apple Silicon.</strong> Rendu natif Metal et outils Xcode. Aucun binaire Intel n’est annoncé.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Interface</dt>
+              <dd>Activités <strong>Préparation</strong>, <strong>Dessin</strong> (Retouche dans l’inspecteur) et <strong>Export</strong>. Rail à gauche, inspecteur à droite, panneaux redimensionnables mémorisés par plateforme et densité ; tiroirs sur écran étroit.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Documents</dt>
+              <dd><code>.ma</code> v33 (lecture v3 à v33, JSON v1/v2). Canevas de 64 à 16 384 px, budget raster partagé de 512 Mio, archive de 640 Mio, 8 documents maximum par session.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Formats</dt>
+              <dd>Import : PNG, JPEG, WebP, TIFF, PSD, EXR, SVG strict. Export : PNG, JPEG, WebP, TIFF, PSD, EXR, PDF/X-4, PDF/X-1a, séparations CMYK, planches de sprites. Les formats en calques refusent les opérateurs non représentables au préflight.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Langues</dt>
+              <dd>Interface et messages produit en <strong>français</strong> et en <strong>anglais</strong>. Thèmes sombre et clair.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="assistance">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div class="section-head__aside">
+              <span class="section-head__index">05 / ASSISTANCE</span>
+            </div>
+            <div>
+              <h2 class="section-head__title">Elle propose. Vous décidez.</h2>
+              <div class="section-head__body">
+                <p>
+                  Nix sépare la retouche déterministe, qui se calcule sans modèle, de la retouche
+                  assistée, qui s’exécute dans un pack local ou chez un fournisseur configuré.
+                  Aucune variation n’est appliquée sans votre action.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="assist-grid" data-reveal>
+            <article class="assist-card">
+              <p class="assist-card__label">Retouche déterministe — locale, sans modèle</p>
+              <h3 class="assist-card__title">Ce qui se calcule reste reproductible.</h3>
+              <p class="assist-card__body">
+                Clone, réparation, tons locaux, flou, netteté, smudge, affinage de masque,
+                décontamination et séparation de fréquences travaillent les pixels directement, avec
+                aperçu, annulation et réouverture <code>.ma</code>. Ces outils ne dépendent ni du
+                pack IA ni d’un fournisseur : ils restent disponibles hors ligne.
+              </p>
+            </article>
+
+            <article class="assist-card">
+              <p class="assist-card__label">Retouche assistée — pack local ou cloud consenti</p>
+              <h3 class="assist-card__title">Une variation, jamais une mutation.</h3>
+              <p class="assist-card__body">
+                Sélection du sujet avec EdgeTAM, effacement et nettoyage avec LaMa, remplacement
+                avec Stable Diffusion 1.5 Inpainting et LCM. Le pack local est vérifié par signature
+                Ed25519 et SHA-256, puis exécuté dans un worker séparé. Chaque résultat est une
+                variation prévisualisée, appliquée seulement sur votre action dans un nouveau calque
+                annulable.
+              </p>
+            </article>
+          </div>
+
+          <dl class="spec-table" data-reveal>
+            <div class="spec-row">
+              <dt>Modèles</dt>
+              <dd>
+                Le pack local contient EdgeTAM (sélection du sujet), LaMa (<code>remove</code>,
+                <code>cleanup</code>) et Stable Diffusion 1.5 Inpainting avec LCM
+                (<code>replace</code>). Aucun modèle n’est embarqué dans l’application ; le pack est
+                installé à la demande et vérifié avant exécution.
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>État publié</dt>
+              <dd>
+                28 octobre 2026 : pack <strong>macOS arm64 0.1.0 publié</strong> sur Cloudflare R2,
+                installation réelle depuis le catalogue signé validée (environ 4 Go, LaMa,
+                désinstallation). Pack <strong>Windows x64 0.1.0 construit et vérifié</strong> en
+                backend CPU (5 937 732 290 octets) ; sa publication reste en attente de la clé de
+                signature de production. Linux n’est pas distribué.
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>Cible &amp; consentement</dt>
+              <dd>
+                Local par défaut, hors ligne. Le cloud reste visible mais désactivé tant qu’aucun
+                fournisseur complet n’est configuré. Chaque envoi cloud exige un plan affiché —
+                destination, données, conservation, coût, délai — puis <strong>Autoriser et envoyer</strong>,
+                lié à la version du document, à la sélection, à l’action et à l’invite. Le
+                consentement est consommé avant l’appel.
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>Ce qui est envoyé</dt>
+              <dd>
+                En cloud uniquement : l’image recadrée RGBA 8 bits, le masque de sélection, l’action
+                et l’invite éventuelle, avec dimensions et octets. Jamais le document complet, les
+                autres calques, l’historique, les chemins ou les jetons. En local, aucune donnée ne
+                quitte l’appareil.
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>Variations &amp; historique</dt>
+              <dd>
+                Chaque variation conserve le modèle réellement utilisé (LaMa ou SD 1.5), l’action,
+                la cible, les limites et le couple document/révision. Elle n’est jamais appliquée
+                automatiquement ; une édition réelle la rend périmée. L’application crée un nouveau
+                calque en une seule entrée d’historique.
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>Limites</dt>
+              <dd>
+                Le pack demande plusieurs gigaoctets de téléchargement, de stockage et de mémoire.
+                CUDA est utilisé sous Windows s’il est disponible, MPS sur Apple Silicon, avec repli
+                CPU. Un appel cloud expire à 120 s : Annuler jette le résultat à son retour sans
+                toucher au document. Aucun basculement automatique entre local et cloud.
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>Sans pack</dt>
+              <dd>
+                Ouvrir, dessiner, retoucher, enregistrer et exporter restent possibles hors ligne,
+                sans configuration. <strong>Générer un fond</strong> et <strong>Étendre le canevas</strong>
+                sont visibles mais désactivés : hors livraison, sans simulation.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="essayer">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div class="section-head__aside">
+              <span class="section-head__index">06 / ESSAYER</span>
+            </div>
+            <div>
+              <h2 class="section-head__title">Voir ce que le pixel devient.</h2>
+              <div class="section-head__body">
+                <p>
+                  Nix Stellata est en version 0.1.0. Les téléchargements publics ne sont pas encore
+                  ouverts. Écrivez-nous : nous envoyons une version de test adaptée à votre
+                  plateforme, avec ses limites publiées.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="status" data-reveal>
+            <span class="status__dot" aria-hidden="true"></span>
+            <div>
+              <p class="status__label">Version 0.1.0 — distribution sur demande</p>
+              <p class="status__title">Un binaire par plateforme, sans compte ni abonnement.</p>
+              <p class="status__body">
+                Précisez votre système dans votre message. Nous répondons avec la version
+                correspondante et ses notes de version.
+              </p>
+            </div>
+            <a class="button button--gold" href="#contact">Écrire pour essayer <span class="button__arrow">→</span></a>
+          </div>
+
+          <div class="downloads" data-reveal>
+            <article class="download">
+              <img class="download__mark" src="assets/nix-stellata.png" alt="" aria-hidden="true" loading="lazy" />
+              <div class="download__body">
+                <h3 class="download__name">Windows 10/11 x64</h3>
+                <p class="download__kind">Version de test sur demande</p>
+              </div>
+              <a class="button download__link" href="#contact" data-topic="essai-windows">Demander la version Windows <span class="button__arrow">→</span></a>
+            </article>
+
+            <article class="download">
+              <img class="download__mark" src="assets/nix-stellata.png" alt="" aria-hidden="true" loading="lazy" />
+              <div class="download__body">
+                <h3 class="download__name">macOS arm64</h3>
+                <p class="download__kind">Apple Silicon vérifié · sur demande</p>
+              </div>
+              <a class="button download__link" href="#contact" data-topic="essai-macos">Demander la version macOS <span class="button__arrow">→</span></a>
+            </article>
+          </div>
+
+          <p class="downloads__note">
+            Pas de compte, pas d’abonnement, pas de télémétrie par défaut. Vos documents et
+            ressources restent des fichiers locaux <code>.ma</code>. La retouche assistée est
+            optionnelle : pack local sur consentement ou fournisseur cloud configuré, jamais activé
+            par défaut. Linux n’est pas distribué ; iPad/Pencil reste une cible outillée.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div class="section-head__aside">
+              <span class="section-head__index">CONTACT</span>
+            </div>
+            <div>
+              <h2 class="section-head__title">Une question, un projet, une envie d’essayer ?</h2>
+              <div class="section-head__body">
+                <p>
+                  Dites-nous où vous en êtes et sur quelle machine vous travaillez. Nous répondons
+                  personnellement.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-grid" data-reveal>
+            <div class="contact-aside">
+              <p class="contact-kicker">Ars Aeterna</p>
+              <p class="contact-lead">Au service de celles et ceux qui fabriquent des images.</p>
+              <a class="contact-mail" href="mailto:bonjour@ars-aeterna.studio">bonjour@ars-aeterna.studio</a>
+              <p class="contact-note">
+                Le formulaire ouvre votre logiciel de messagerie : vous confirmez l’envoi. Aucune
+                donnée n’est stockée sur ce site.
+              </p>
+            </div>
+
+            <form class="contact-form" data-contact-form>
+              <div class="field">
+                <label for="contact-name">Votre nom</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="contact-email">Votre courriel</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="contact-topic">Sujet</label>
+                <select id="contact-topic" name="topic">
+                  <option value="question">Question sur Nix Stellata</option>
+                  <option value="essai-windows">Essayer Nix Stellata — Windows 10/11</option>
+                  <option value="essai-macos">Essayer Nix Stellata — macOS arm64</option>
+                  <option value="probleme">Signaler un problème</option>
+                  <option value="autre">Autre</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contact-message">Votre message</label>
+                <textarea id="contact-message" name="message" rows="7" required></textarea>
+              </div>
+              <button class="button button--gold" type="submit">
+                Envoyer le message <span class="button__arrow">→</span>
+              </button>
+              <p class="form-status" data-contact-status role="status"></p>
+              <noscript>
+                <p class="form-note">
+                  JavaScript est désactivé. Écrivez directement à
+                  <a href="mailto:bonjour@ars-aeterna.studio">bonjour@ars-aeterna.studio</a>.
+                </p>
+              </noscript>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="brand" href="#haut" aria-label="Nix Stellata — accueil">
+              <img class="brand__mark" src="assets/nix-stellata.png" alt="" aria-hidden="true" decoding="async" />
+              <span class="brand__text">
+                <span class="brand__wordmark">NIX·STELLATA</span>
+                <span class="brand__descriptor">Éditeur d’image natif</span>
+              </span>
+            </a>
+            <p class="footer__statement">
+              Un éditeur d’image natif pour dessiner, peindre, retoucher et exporter. La couleur, la
+              lumière, le pixel, le geste. Un produit Ars Aeterna.
+            </p>
+          </div>
+
+          <div class="footer__col">
+            <h2>Explorer</h2>
+            <ul>
+              <li><a href="#outil">L’outil</a></li>
+              <li><a href="#ateliers">Les ateliers</a></li>
+              <li><a href="#capacites">Capacités</a></li>
+              <li><a href="#perimetre">Périmètre</a></li>
+              <li><a href="#assistance">Assistance</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h2>Essayer</h2>
+            <ul>
+              <li><a href="#essayer">Version de test</a></li>
+              <li><a href="#contact">Nous écrire</a></li>
+              <li><a href="mailto:bonjour@ars-aeterna.studio">bonjour@ars-aeterna.studio</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h2>Informations</h2>
+            <ul>
+              <li><a href="confidentialite.html">Confidentialité</a></li>
+              <li><a href="mentions-legales.html">Mentions légales</a></li>
+              <li><a href="#haut">Haut de page</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>© <span data-year>2026</span> Ars Aeterna</span>
+          <span>Nix Stellata — l’image, sans détour</span>
+          <a href="#haut">Haut de page ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

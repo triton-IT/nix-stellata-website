@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Confidentialité — Nix Stellata</title>
+    <meta
+      name="description"
+      content="Politique de confidentialité du site Nix Stellata : aucun cookie, aucune mesure d’audience, aucune ressource tierce."
+    />
+    <meta name="theme-color" content="#090b0f" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/nix-stellata.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body id="haut">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="index.html" aria-label="Nix Stellata — accueil">
+          <img class="brand__mark" src="assets/nix-stellata.png" alt="" aria-hidden="true" decoding="async" />
+          <span class="brand__text">
+            <span class="brand__wordmark">NIX·STELLATA</span>
+            <span class="brand__descriptor">Éditeur d’image natif</span>
+          </span>
+        </a>
+        <nav class="nav" id="navigation" aria-label="Navigation principale">
+          <a class="nav__link" href="index.html#outil"><span>01</span>L’outil</a>
+          <a class="nav__link" href="index.html#ateliers"><span>02</span>Les ateliers</a>
+          <a class="nav__link" href="index.html#capacites"><span>03</span>Capacités</a>
+          <a class="nav__link" href="index.html#perimetre"><span>04</span>Périmètre</a>
+          <a class="nav__link" href="index.html#assistance"><span>05</span>Assistance</a>
+          <a class="nav__link" href="index.html#essayer"><span>06</span>Essayer</a>
+        </nav>
+        <div class="header__actions">
+          <a class="button header__contact" href="index.html#contact">Nous écrire <span class="button__arrow">→</span></a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu"><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="legal">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Fil d’Ariane">
+            <a href="index.html">Nix Stellata</a>
+            <span aria-current="page">Confidentialité</span>
+          </nav>
+
+          <p class="eyebrow">Informations</p>
+          <h1 class="legal__title">Confidentialité</h1>
+
+          <div class="legal__body">
+            <p>
+              Ce site ne dépose aucun cookie et ne charge aucune ressource tierce. Aucune donnée de
+              navigation n’est collectée.
+            </p>
+
+            <h2>Aucune collecte</h2>
+            <p>
+              Le site ne comporte ni newsletter, ni mesure d’audience, ni traceur. Votre navigation
+              n’est ni enregistrée ni profilée.
+            </p>
+
+            <h2>Formulaire de contact</h2>
+            <p>
+              Le formulaire de contact ne transmet aucune donnée à un serveur. Il ouvre votre
+              logiciel de messagerie avec un courriel prérempli. Vous confirmez l’envoi : rien n’est
+              transmis à Ars Aeterna tant que vous n’avez pas validé le courriel.
+            </p>
+
+            <h2>Aucune ressource distante</h2>
+            <p>
+              Les polices, styles, scripts et images viennent du site. Aucun service extérieur n’est
+              appelé.
+            </p>
+
+            <h2>Le logiciel Nix Stellata</h2>
+            <p>
+              Vos documents, calques, sources incorporées et ressources restent des fichiers locaux.
+              Le logiciel n’exige ni compte, ni activation réseau, ni télémétrie par défaut. Ouvrir,
+              dessiner, retoucher, enregistrer et exporter fonctionnent hors ligne. Les bibliothèques
+              d’assets lisent uniquement des dossiers que vous choisissez, sans résoudre d’URL ni
+              télécharger de ressource distante.
+            </p>
+            <p>
+              L’automatisation repose sur des recettes JSON versionnées, sans code exécutable, et sur
+              une CLI locale qui n’effectue aucun accès réseau. Les réglages et modèles s’échangent
+              en JSON <code>nix.settings</code> ; un fichier invalide ou une version future est
+              refusé avant toute écriture.
+            </p>
+
+            <h2>Retouche assistée</h2>
+            <p>
+              La retouche assistée est optionnelle et séparée des outils de dessin et de retouche
+              déterministes. En cible locale, le pack de modèles n’est téléchargé qu’après votre
+              demande explicite, puis vérifié par signature Ed25519 et SHA-256 et exécuté dans un
+              worker séparé sur votre machine. Consulter l’état du module ne provoque aucun accès
+              réseau. La cible cloud reste désactivée tant qu’aucun fournisseur complet n’est
+              configuré par vos soins.
+            </p>
+            <p>
+              Chaque requête cloud exige un consentement affiché et lié à la version du document, à
+              la sélection, à l’action et à l’invite. Sont envoyés uniquement l’image recadrée RGBA
+              8 bits, le masque de sélection, l’action et l’invite éventuelle, avec dimensions et
+              octets. Le document complet, les autres calques, l’historique, les chemins et les
+              jetons restent locaux. Le jeton du fournisseur n’est jamais affiché ni journalisé. La
+              politique de conservation déclarée par le fournisseur est affichée avant le premier
+              envoi et reste hors du contrôle de l’application. Aucun basculement automatique n’a
+              lieu entre la cible locale et la cible cloud.
+            </p>
+
+            <h2>Contact</h2>
+            <p>
+              Si vous nous écrivez par courriel, votre message et votre adresse servent uniquement à
+              vous répondre. Ils ne sont ni revendus, ni intégrés à un profilage. Écrivez à
+              <a href="mailto:bonjour@ars-aeterna.studio">bonjour@ars-aeterna.studio</a>.
+            </p>
+
+            <p class="legal__note">
+              Cette page décrit le site public et les principes du logiciel. Les informations
+              légales complètes seront publiées avant l’ouverture publique.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="brand" href="index.html" aria-label="Nix Stellata — accueil">
+              <img class="brand__mark" src="assets/nix-stellata.png" alt="" aria-hidden="true" decoding="async" />
+              <span class="brand__text">
+                <span class="brand__wordmark">NIX·STELLATA</span>
+                <span class="brand__descriptor">Éditeur d’image natif</span>
+              </span>
+            </a>
+            <p class="footer__statement">
+              Un éditeur d’image natif pour dessiner, peindre, retoucher et exporter. La couleur, la
+              lumière, le pixel, le geste. Un produit Ars Aeterna.
+            </p>
+          </div>
+          <div class="footer__col">
+            <h2>Explorer</h2>
+            <ul>
+              <li><a href="index.html#outil">L’outil</a></li>
+              <li><a href="index.html#ateliers">Les ateliers</a></li>
+              <li><a href="index.html#capacites">Capacités</a></li>
+              <li><a href="index.html#perimetre">Périmètre</a></li>
+              <li><a href="index.html#assistance">Assistance</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2>Essayer</h2>
+            <ul>
+              <li><a href="index.html#essayer">Version de test</a></li>
+              <li><a href="index.html#contact">Nous écrire</a></li>
+              <li><a href="mailto:bonjour@ars-aeterna.studio">bonjour@ars-aeterna.studio</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2>Informations</h2>
+            <ul>
+              <li><a href="confidentialite.html" aria-current="page">Confidentialité</a></li>
+              <li><a href="mentions-legales.html">Mentions légales</a></li>
+              <li><a href="#haut">Haut de page</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>© <span data-year>2026</span> Ars Aeterna</span>
+          <span>Nix Stellata — l’image, sans détour</span>
+          <a href="#haut">Haut de page ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
